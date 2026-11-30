@@ -1,0 +1,7 @@
+DataGuard QA - Amazon India integrated project
+
+The uploaded Amazon PBIX is preserved unchanged and included in /powerbi.
+Its report definition currently has one page, one Card visual, and one Total Revenue measure.
+The DAX pack, theme, report layout and MySQL connection guide are included.
+The multi-visual report and local MySQL refresh still require verification in Power BI Desktop.
+No .env credentials, .venv, Python cache or pytest cache are included.

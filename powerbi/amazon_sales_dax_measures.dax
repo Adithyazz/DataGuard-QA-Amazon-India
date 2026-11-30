@@ -1,0 +1,68 @@
+-- DataGuard QA | Amazon India Sales | DAX measure pack
+-- Power BI table name verified from the uploaded PBIX:
+-- 'dataguard vw_amazon_sales_clean'
+-- Create each measure using Modeling > New measure.
+
+Total Revenue =
+SUM ( 'dataguard vw_amazon_sales_clean'[amount_inr] )
+
+Total Orders =
+DISTINCTCOUNT ( 'dataguard vw_amazon_sales_clean'[order_id] )
+
+Units Sold =
+SUM ( 'dataguard vw_amazon_sales_clean'[quantity] )
+
+Average Order Value =
+DIVIDE ( [Total Revenue], [Total Orders], 0 )
+
+Sales Records =
+COUNTROWS ( 'dataguard vw_amazon_sales_clean' )
+
+Cancelled Records =
+CALCULATE (
+    [Sales Records],
+    FILTER (
+        'dataguard vw_amazon_sales_clean',
+        CONTAINSSTRING (
+            LOWER ( 'dataguard vw_amazon_sales_clean'[order_status] ),
+            "cancel"
+        )
+    )
+)
+
+Cancellation Rate =
+DIVIDE ( [Cancelled Records], [Sales Records], 0 )
+
+Shipped Records =
+CALCULATE (
+    [Sales Records],
+    FILTER (
+        'dataguard vw_amazon_sales_clean',
+        CONTAINSSTRING (
+            LOWER ( 'dataguard vw_amazon_sales_clean'[order_status] ),
+            "shipped"
+        )
+    )
+)
+
+Shipped Rate =
+DIVIDE ( [Shipped Records], [Sales Records], 0 )
+
+Revenue per Unit =
+DIVIDE ( [Total Revenue], [Units Sold], 0 )
+
+Distinct States =
+DISTINCTCOUNT ( 'dataguard vw_amazon_sales_clean'[state] )
+
+Distinct Categories =
+DISTINCTCOUNT ( 'dataguard vw_amazon_sales_clean'[category] )
+
+-- Formatting:
+-- Total Revenue, Average Order Value, Revenue per Unit: Currency, ₹ English (India)
+-- Cancellation Rate, Shipped Rate: Percentage
+-- Total Orders, Units Sold, Sales Records, Cancelled Records, Shipped Records:
+-- Whole number, thousands separator
+--
+-- Note: Total Revenue is the sum of amount_inr across rows in the imported view.
+-- It does not independently exclude cancelled orders. Keep that definition consistent
+-- when reconciling against MySQL's vw_revenue_summary.

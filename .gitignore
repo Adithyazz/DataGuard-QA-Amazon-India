@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Local datasets and generated outputs
+data/raw/*
+!data/raw/.gitkeep
+data/bug_samples/
+data/processed/
+reports/*
+!reports/README.md
+
+# Editors and operating system
+.vscode/
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/

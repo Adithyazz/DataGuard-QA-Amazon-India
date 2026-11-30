@@ -1,0 +1,16 @@
+{
+  "name": "DataGuard QA - Amazon India",
+  "dataColors": [
+    "#0B1F3A",
+    "#0F8B8D",
+    "#F2A900",
+    "#4C78A8",
+    "#72B7B2",
+    "#E45756",
+    "#7A5195",
+    "#FF9DA6"
+  ],
+  "background": "#F5F7FA",
+  "foreground": "#172B4D",
+  "tableAccent": "#0F8B8D"
+}
