@@ -1,115 +1,495 @@
-# DataGuard QA — Amazon India Sales Data Quality & Testing Platform
+# DataGuard QA – Amazon India
 
-A practical software-testing and data-quality project built around the **Amazon Sale Report** public dataset.
+### End-to-End Data Quality Assurance & Testing Project
 
-## Project outcome
+An end-to-end Data Quality Assurance project built using **Python, Pytest, MySQL, SQL, Microsoft Excel, and Power BI** to validate, test, reconcile, and analyze Amazon India sales data.
 
-DataGuard QA validates Amazon India sales records, loads them into MySQL 8, builds an analytics warehouse, runs SQL and Python quality checks, reconciles dashboard KPIs, and produces Excel reporting for testers.
+The project demonstrates a practical QA workflow involving requirement analysis, test scenario design, automated data validation, SQL testing, defect documentation, Excel-based quality reporting, data warehouse reconciliation, and interactive Power BI dashboards.
+
+---
+
+## Project Overview
+
+DataGuard QA simulates a real-world Data Quality Assurance project in which sales data is validated before being used for business reporting and analytics.
+
+The project processes the Amazon Sale Report dataset, identifies data quality issues, performs automated and SQL-based checks, validates warehouse metrics, and presents business insights through Power BI.
+
+### Key Objectives
+
+- Understand requirements and translate them into test scenarios and test cases.
+- Validate data completeness, uniqueness, validity, and consistency.
+- Identify missing values, duplicate records, and invalid data.
+- Perform database validation using SQL queries.
+- Automate data quality checks using Python and Pytest.
+- Reconcile data between staging tables, warehouse tables, and reporting views.
+- Document defects and prepare structured QA reports.
+- Build interactive dashboards to communicate business and data quality insights.
+
+---
+
+## Project Architecture
 
 ```text
-Amazon Sale Report.csv
-        |
-        v
-Python + Pandas validation / ETL
-        |
-        v
-MySQL 8 staging: stg_amazon_sales
-        |
-        v
-MySQL warehouse: dimensions + fact_amazon_sales
-        |
-        +---- SQL quality tests + KPI reconciliation
-        |
-        +---- Power BI dashboard
-        |
-        +---- Excel test and data-quality report
+       Amazon Sale Report Dataset
+                   |
+                   v
+          Python + Pandas
+         Data Validation / ETL
+                   |
+                   v
+             MySQL Database
+                   |
+          ---------------------
+          |                   |
+          v                   v
+   Staging Tables       Data Warehouse
+          |             Fact & Dimensions
+          |                   |
+          v                   v
+    SQL Quality Checks & KPI Reconciliation
+                   |
+          ---------------------
+          |                   |
+          v                   v
+     Excel QA Report      Power BI Dashboard
+          |
+          v
+   Test Cases & Defect Log
 ```
 
-## Dataset
+---
 
-Included file: `data/raw/Amazon Sale Report.csv`
+## Dataset Information
 
-- 128,976 rows and 21 source columns in the supplied copy.
-- Amazon India sales report fields include order ID, date, status, fulfilment, sales channel, category, quantity, amount, city, state and country.
-- Monetary values are in INR when supplied; missing amounts and shipping fields are present in the source and are reported rather than silently fabricated.
-- This is a static public dataset, not a live Amazon API or Amazon production database.
+**Dataset:** Amazon Sale Report
 
-## Technology
+**Source:** Public Kaggle dataset.
 
-Python, Pandas, MySQL 8, SQLAlchemy, PyMySQL, pytest, Microsoft Excel, Power BI, Jira-ready CSV and GitHub Actions.
+The original dataset contains:
 
-API testing and API automation are intentionally outside this project's scope.
+| Attribute | Value |
+|---|---:|
+| Total records | 128,976 |
+| Source columns | 21 |
+| Distinct orders | 120,229 |
+| Date range | 31 March 2022 – 29 June 2022 |
+| Total quantity | 116,646 |
+| Total revenue | ₹78,590,170.25 |
 
-## Quick start (Windows)
+The original CSV dataset is not included in this GitHub repository. Download the dataset separately and place it in the `data/raw/` directory.
 
-1. Install Python 3.11+, MySQL Server 8, MySQL Workbench and Power BI Desktop.
-2. Extract this ZIP and open the `dataguard-qa` folder in VS Code.
-3. Open a terminal in that folder and run:
+**Important:** This project uses a public dataset for educational and portfolio purposes. It is not connected to Amazon's live systems, APIs, or production databases.
 
-```bat
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Data processing and validation |
+| Pandas | Data cleaning and analysis |
+| Pytest | Automated testing |
+| MySQL 8 | Database and data warehouse |
+| SQL | Data validation and reconciliation |
+| SQLAlchemy | Python–MySQL connectivity |
+| PyMySQL | MySQL database driver |
+| Microsoft Excel | QA reporting and test documentation |
+| Power BI | Interactive dashboards and visualization |
+| Git & GitHub | Version control and project hosting |
+
+---
+
+## Project Features
+
+### 1. Requirement Analysis and Test Documentation
+
+Created structured QA documentation to convert project requirements into testable scenarios.
+
+Includes:
+- Requirement documentation.
+- Test scenarios.
+- Test cases.
+- Expected results.
+- Quality validation criteria.
+- Defect documentation.
+
+### 2. Python Data Quality Testing
+
+Implemented automated data quality checks using Python and Pandas.
+
+Validations include:
+- Missing required values.
+- Duplicate records.
+- Missing monetary amounts.
+- Invalid quantities.
+- Data type and value validation.
+- Data consistency checks.
+
+### 3. Automated Testing with Pytest
+
+Used Pytest to execute automated validation tests and verify project functionality.
+
+**Latest recorded result:**
+- 14 tests passed.
+- 0 tests failed.
+- 0 tests skipped.
+
+### 4. SQL Database Testing
+
+Used MySQL queries to validate staging data, warehouse records, and reporting views.
+
+SQL validation includes:
+- Record count validation.
+- Duplicate source index checks.
+- Missing value checks.
+- Aggregation and grouping checks.
+- Data integrity validation.
+- Revenue and quantity reconciliation.
+
+**Latest recorded result:** 16 out of 16 SQL quality checks passed.
+
+Known source-data issues are classified as informational findings where appropriate rather than incorrectly treating every source issue as a failed test.
+
+### 5. Data Warehouse Validation
+
+Designed a warehouse structure containing:
+
+- Staging tables.
+- Fact table: `fact_amazon_sales`.
+- Date dimension: `dim_date`.
+- Product dimension: `dim_product`.
+- Location dimension: `dim_location`.
+
+Validated warehouse records against source and reporting data.
+
+### 6. KPI Reconciliation
+
+Compared key business metrics across source staging data, warehouse records, and Power BI reporting views.
+
+| KPI | Validated Result |
+|---|---:|
+| Total Orders | 120,229 |
+| Units Sold | 116,646 |
+| Total Revenue | ₹78,590,170.25 |
+| Revenue Difference | ₹0.00 |
+
+**Latest recorded result:** All 6 KPI reconciliation checks passed.
+
+### 7. Excel-Based QA Reporting
+
+Generated an Excel QA workbook:
+
+`DataGuard_QA_Quality_Report.xlsx`
+
+The workbook contains seven sheets:
+
+1. Summary
+2. Requirements
+3. Test Scenarios
+4. Test Cases
+5. Quality Results
+6. Data Quality Guide / Dimensions
+7. Defect Log
+
+The workbook provides structured documentation of test coverage, validation outcomes, and identified data issues.
+
+Manual test cases are maintained separately from automated test results and should be marked as executed only after actual execution.
+
+### 8. Defect Identification and Documentation
+
+Created sample defective datasets to test whether validation rules identify common data issues.
+
+The defect scenarios include:
+- Missing Order ID.
+- Invalid date.
+- Negative quantity.
+- Fractional quantity.
+- Negative amount.
+- Nonnumeric amount.
+- Unexpected currency.
+- Unexpected country.
+- Blank order status.
+- Missing required column.
+
+**Latest recorded result:** All 10 seeded defect scenarios were detected.
+
+A Jira-compatible CSV file was also prepared for defect import. The defects have not been imported into a live Jira project.
+
+### 9. Power BI Dashboard
+
+Developed a two-page interactive dashboard using Power BI.
+
+**Page 1 – Sales Overview**
+
+- Total Revenue.
+- Total Orders.
+- Units Sold.
+- Average Order Value.
+- Monthly Revenue Trend.
+- Top Categories by Revenue.
+- Revenue by State.
+- Order Status Distribution.
+- State, Date, Category, and Fulfilment slicers.
+
+**Page 2 – Operations & Data Quality**
+
+- Total Sales Records.
+- Distinct Cancelled Orders.
+- Total Revenue.
+- Missing Amount Records.
+- Order Status Distribution.
+- Orders by Fulfilment.
+
+The dashboard helps users explore sales performance and understand operational and data quality indicators.
+
+---
+
+## Data Quality Findings
+
+The project identified the following notable findings in the original dataset:
+
+| Data Quality Finding | Records |
+|---|---:|
+| Missing Amount | 7,800 |
+| Exact duplicate rows | 168 |
+| Missing Fulfilled By | 89,713 |
+| Missing shipping location fields | 35 |
+
+These findings are reported rather than silently removed or replaced with fabricated values.
+
+For example, missing Amount values are not automatically replaced with zero, and duplicate source records are retained for investigation.
+
+---
+
+## Project Structure
+
+```text
+DataGuard-QA-Amazon-India/
+│
+├── data/
+│   └── raw/
+│       └── (Place the downloaded CSV here)
+│
+├── docs/
+│   └── (Project documentation)
+│
+├── jira/
+│   └── (Defect tracking resources)
+│
+├── powerbi/
+│   ├── DataGuard_Amazon_India_Sales_Dashboard.pbix
+│   ├── amazon_sales_dax_measures.dax
+│   └── (Dashboard guides and resources)
+│
+├── reports/
+│   └── README.md
+│
+├── sql/
+│   └── (MySQL scripts and analytics queries)
+│
+├── src/
+│   ├── quality_checks.py
+│   ├── sql_quality_checks.py
+│   ├── validate_kpis.py
+│   ├── export_quality_excel.py
+│   └── (Other Python modules)
+│
+├── tests/
+│   └── (Pytest test modules)
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── pytest.ini
+├── run_checks.py
+├── START_HERE.bat
+└── README.md
+```
+
+Generated reports and the original dataset are maintained locally and are not necessarily included in the public repository.
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+Install the following:
+
+- Python 3.11 or later.
+- MySQL Server 8.
+- MySQL Workbench.
+- Microsoft Excel.
+- Power BI Desktop.
+- Git.
+
+### Step 1 – Clone the Repository
+
+```bash
+git clone https://github.com/Adithyazz/DataGuard-QA-Amazon-India.git
+```
+
+Navigate into the project:
+
+```bash
+cd DataGuard-QA-Amazon-India
+```
+
+### Step 2 – Create a Virtual Environment
+
+```bash
 python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
 .venv\Scripts\activate
+```
+
+### Step 3 – Install Dependencies
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-4. Copy `.env.example` to `.env`. Enter your own MySQL password in `.env` only. Never commit or share `.env`.
-5. In MySQL Workbench, open and execute `sql/mysql/01_create_database.sql`.
-6. Load the CSV into MySQL:
+### Step 4 – Configure Database Credentials
 
-```bat
+Create a local `.env` file using `.env.example` as a template.
+
+Example:
+
+```env
+MYSQL_HOST=127.0.0.1
+MYSQL_PORT=3306
+MYSQL_DATABASE=dataguard
+MYSQL_USER=root
+MYSQL_PASSWORD=your_mysql_password
+```
+
+Replace the placeholder with your local MySQL password.
+
+**Security:** Never commit your `.env` file, database passwords, API keys, or other credentials to GitHub.
+
+### Step 5 – Add the Dataset
+
+Download the Amazon Sale Report dataset separately.
+
+Place the CSV file at:
+
+```text
+data/raw/Amazon Sale Report.csv
+```
+
+### Step 6 – Database Setup
+
+Create or configure the `dataguard` database using the provided SQL setup scripts.
+
+Load the dataset using the Python data-loading module:
+
+```bash
 python -m src.load_data
 ```
 
-7. In MySQL Workbench, execute these scripts in order:
-   - `sql/mysql/02_build_warehouse.sql`
-   - `sql/mysql/analytics/01_views.sql`
-   - `sql/mysql/analytics/02_sql_quality_tests.sql`
-8. Run Python checks:
+For an existing database, review the SQL scripts before executing any warehouse rebuild or replacement operations. Do not rerun destructive warehouse scripts against an existing database without understanding their effects.
 
-```bat
+### Step 7 – Execute Quality Checks
+
+Run Python data quality checks:
+
+```bash
 python -m src.quality_checks
+```
+
+Run SQL quality checks:
+
+```bash
 python -m src.sql_quality_checks
+```
+
+Run automated tests:
+
+```bash
 python -m pytest -v
+```
+
+Run KPI reconciliation:
+
+```bash
 python -m src.validate_kpis
+```
+
+Generate the Excel QA workbook:
+
+```bash
 python -m src.export_quality_excel
 ```
 
-9. Open `reports/DataGuard_QA_Quality_Report.xlsx` in Excel.
+---
 
-### Important: if you previously created an older staging table
+## Important Project Results
 
-The current ETL uses `if_exists="replace"` for `stg_amazon_sales` so the staging table is rebuilt with the current Amazon source columns. Do not manually create a different `stg_amazon_sales` structure before running the ETL. The warehouse tables are created by `01_create_database.sql`.
+| Validation Area | Recorded Result |
+|---|---|
+| Pytest automation | 14 passed |
+| SQL quality checks | 16 passed |
+| KPI reconciliation | 6 passed |
+| Seeded defect detection | 10 detected |
+| Excel QA workbook | Generated |
+| Power BI dashboard | 2 pages developed |
 
-## Power BI
+These are the recorded results from the completed project workflow. Results may vary when users run the project with a different dataset or database configuration.
 
-The `powerbi/` folder contains the exact Amazon PBIX uploaded by the user, a DAX measure pack, a report design guide, a theme file, and MySQL connection instructions. The PBIX currently contains one page and one Total Revenue card; the full multi-visual dashboard still requires local authoring/verification in Power BI Desktop.
+---
 
-See:
-- `powerbi/POWER_BI_DASHBOARD_GUIDE.md`
-- `powerbi/amazon_sales_dax_measures.dax`
-- `powerbi/MYSQL_CONNECTION_GUIDE.md`
+## Project Limitations
 
-**Validation requirement:** open the included PBIX in Power BI Desktop, refresh the MySQL source, add/verify the visuals specified in `powerbi/POWER_BI_DASHBOARD_GUIDE.md`, compare Total Revenue with `python -m src.validate_kpis`, and save the final `.pbix`. The uploaded PBIX currently contains one page and one Total Revenue card, so it is not yet the finished multi-visual dashboard.
+- The project uses a static public dataset rather than a live Amazon data source.
+- The source data contains missing values and duplicate records.
+- Product analysis is based on the available category and size fields.
+- The dataset does not provide a complete customer and product relational model.
+- API testing, Playwright, Selenium, and live Jira integration are outside the implemented project scope.
+- Manual test cases must be executed separately before being marked as passed.
 
-## Excel report
+---
 
-Run `python -m src.export_quality_excel`. The workbook includes a summary, requirement mapping, test scenarios, test cases, quality results, data-quality definitions, KPI reconciliation and defect log. Fill in execution status and actual results as you execute the test cases.
+## Skills Demonstrated
 
-## Defect demonstration and Jira
+- Software Testing Fundamentals.
+- Requirement Analysis.
+- Test Scenario and Test Case Design.
+- Data Quality Assurance.
+- Python Scripting.
+- Automated Testing with Pytest.
+- SQL Querying and Database Validation.
+- Data Warehouse Reconciliation.
+- Microsoft Excel Reporting.
+- Power BI Dashboard Development.
+- Defect Identification and Documentation.
+- Git and GitHub Version Control.
+- Analytical Thinking and Problem Solving.
 
-Run `python -m src.bug_injector` to create ten defective CSV samples under `data/bug_samples/`, a detection report and a Jira-import-ready CSV under `reports/`. Original source data is not modified.
+---
 
-## Publishing checklist
+## Future Enhancements
 
-- [ ] Remove local credentials from `.env`; keep `.env` ignored by Git.
-- [ ] Run pytest and record the actual result.
-- [ ] Run Python and MySQL quality checks against your configured database.
-- [ ] Reconcile Power BI KPIs with MySQL.
-- [ ] Refresh and save the PBIX in Power BI Desktop.
-- [ ] Review the Excel report and Jira defect records.
-- [ ] Add a project screenshot and update the GitHub repository description.
-- [ ] Do not claim API testing, Playwright, Selenium or Postman experience; they are not implemented here.
+- Add web application testing using Playwright or Selenium.
+- Introduce API testing using Postman.
+- Integrate Jira or Azure DevOps for defect management.
+- Add CI/CD automation for test execution.
+- Expand data validation to additional datasets.
+- Explore cloud-based ETL and data quality monitoring.
 
-## Project limitations
+---
 
-This dataset represents one Amazon India sales report with order-level sales rows, not a normalized multi-table Amazon operational database. The source does not provide a product ID, customer ID or a complete order-item relational model. Product analysis therefore uses the available `Category` field and location analysis uses shipping city/state. Amounts can be missing in the source; these are tracked as data-quality findings.
+## Author
+
+**Adithya Jamudugani**
+
+GitHub: [Adithyazz](https://github.com/Adithyazz)
+
+Project Repository: [DataGuard-QA-Amazon-India](https://github.com/Adithyazz/DataGuard-QA-Amazon-India)
+
+---
+
+*DataGuard QA – Amazon India | Data Quality Assurance & Testing Portfolio Project*
