@@ -6,8 +6,18 @@ def test_mysql_stack_declared():
     assert "SQLAlchemy" in req
     assert "PyMySQL" in req
 
+
 def test_amazon_csv_is_configured():
-    assert (Path("data/raw") / "Amazon Sale Report.csv").exists()
+    from pathlib import Path
+
+    dataset_path = Path("data/raw") / "Amazon Sale Report.csv"
+
+    if not dataset_path.exists():
+        import pytest
+        pytest.skip("Original dataset is intentionally excluded from GitHub.")
+    
+    assert dataset_path.is_file()
+
 
 def test_quality_checks_report_missing_file(tmp_path):
     result=run_quality_checks(tmp_path)
